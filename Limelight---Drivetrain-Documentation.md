@@ -156,7 +156,7 @@ double turnDelta = Limelight.getTargetXAngle();
 turnDelta = Math.signum(turnDelta) * Math.sqrt(Math.abs(turnDelta));
 ``` 
 
-We store this in turnDelta so that we may modify the autoturn turn value, without effecting the entire bots turn value. 
+We store this in turnDelta so that we may modify the autoturn turn value, without affecting the entire bots turn value. 
 
 We first get the X Offset, then we take the square root, but because of weird things that SQRT does with negitive numbers, we add back the negitive values using `Math.signum(turnDelta)`. We found that by taking the square root of the X Offset, the motors would be less likely to stall at small values.
 
