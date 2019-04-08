@@ -223,7 +223,7 @@ We multiply by AUTOMATIC_DRIVE_SPEED to slow down the driver to whatever is most
 ## Current Constants and What They Do:
 
 1. ## SPEED_WHILE_TURNING
-    * This value tells the robot how much to slow down when the robot is at a steep angle. Say you are at the steepest angle, if this is 1, the robot will move. If this is 2, the robot will move at 1/2 speed. If this is 3, it will move at 2/3 speed and so on.
+    * This value tells the robot how much to slow down when the robot is at a steep angle. Say you are at the steepest angle, if this is 1, the robot will not move. If this is 2, the robot will move at 1/2 speed. If this is 3, it will move at 2/3 speed and so on.
     
     * **How To Tune:** Approach the target at a weird angle. If the robot drives so that the target is out of view, or not turning enough, decrease this, but do not go lower than 1.
     
