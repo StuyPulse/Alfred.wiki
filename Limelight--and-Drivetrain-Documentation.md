@@ -145,7 +145,7 @@ We use SmartDashboard to quickly change these values during testing, but you mus
 3. ## Limelight.X_ANGLE_SHIFT
     * In newer versions of our Limelight.java, there is a variable called `Limelight.X_ANGLE_SHIFT` which is used as an offset, make sure you update this before tuning. 
 
-    * **How To Tune:** Drive up to the target using Autodrive, if it turns too far left decrease, too far right, increase
+    * **How To Tune:** Drive up to the target using Autodrive, if it turns too far left increase, too far right, decrease
 
 ## How Automatic Turn Works
 Now that we have these constants, how do we implement them?
