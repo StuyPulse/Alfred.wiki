@@ -131,7 +131,7 @@ We use SmartDashboard to quickly change these values during testing, but you mus
 
         * If your robot overshoots, or oscillates, increase this value
 
-    * **Recommended Value:** 16 to 24 *(When used before MOVE_TURN_MUL and square rooting)*
+    * **Recommended Value:** 16 to 24 *(When used **after** MOVE_TURN_MUL and square rooting)*
 
 2. ## MOVE_TURN_MUL
     * This constant is a bit complicated. If the robot is moving faster, turning has less of an effect, meaning that you must increase the amount you are attempting to turn.
