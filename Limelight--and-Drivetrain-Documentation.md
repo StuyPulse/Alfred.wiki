@@ -8,7 +8,6 @@ Here is some simplified code for the drivetrain:
 
 ```java
 public class DrivetrainDriveCommand extends Command {
-    // Variables to feed to curvature drive
     protected double speed = 0;
     protected double turn = 0;
     protected boolean quickTurn = true;
@@ -26,10 +25,7 @@ public class DrivetrainDriveCommand extends Command {
     }
 
     protected void setSpeed() {
-        // Reset the speed to prevent this from becoming acceleration
         speed = 0;
-
-        // Set speed to the axes of the triggers
         speed += Math.pow(Robot.oi.driverGamepad.getRawRightTriggerAxis(), 2);
         speed -= Math.pow(Robot.oi.driverGamepad.getRawLeftTriggerAxis(), 2);
     }
@@ -39,17 +35,13 @@ public class DrivetrainDriveCommand extends Command {
     }
 
     protected void setQuickTurn() {
-        // Enable Quick Turn if robot is not moving
         quickTurn = Math.abs(speed) < RobotMap.QUICKTURN_THRESHOLD;
         
         if (quickTurn) {
-            // Slow down quick turn as it is only used
-            // when the driver is scoring
             turn /= RobotMap.QUICKTURN_SPEED;
         }
     }
 
-    // Sub commands for each curvature drive variable
     protected void updateDrivetrain() {
         Robot.drivetrain.curvatureDrive(speed, turn, quickTurn);
     }
@@ -129,7 +121,7 @@ We use SmartDashboard to quickly change these values during testing, but you mus
     * **How To Tune:** 
         * If your robot turns to the target to slowly, or does not reach it at all, decrease this value
 
-        * If your robot overshoots, or oscillates, increase this value
+        * If your robot overshoots or oscillates, increase this value
 
     * **Recommended Value:** 16 to 24 *(When used **after** MOVE_TURN_MUL and square rooting)*
 
