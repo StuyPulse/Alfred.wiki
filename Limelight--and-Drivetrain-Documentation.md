@@ -130,9 +130,9 @@ We use SmartDashboard to quickly change these values during testing, but you mus
 
     * **How To Tune:**
 
-        * I don't remember, Update this part of the wiki.
+        * Increase if robot crashes into the side of the target when moving. Decrease if you feel like it, or oscillates
 
-    * **Recommended Value:** 3 to 8, we use 5.5
+    * **Recommended Value:** 3 to 8, we use 6.3
 
 3. ## Limelight.X_ANGLE_SHIFT
     * In newer versions of our Limelight.java, there is a variable called `Limelight.X_ANGLE_SHIFT` which is used as an offset, make sure you update this before tuning. 
