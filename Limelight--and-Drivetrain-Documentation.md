@@ -52,6 +52,7 @@ public class DrivetrainDriveCommand extends Command {
     }
 }
 ```
+_Notice: There is actually more code than this, but that code has to do with enabling and disabling the LEDs on the limelight or squaring the inputs of the controller. They were admitted for simplicity._
 
 This code breaks down each part of the drive train into its simple parts. The reason that we do this is so that we can override any part that we want when implementing the limelight. Our real code is [DrivetrainDriveCommand.java](https://github.com/Team694/Alfred/blob/master/src/main/java/frc/robot/commands/DrivetrainDriveCommand.java), which contains some extra unrelated features.
 
