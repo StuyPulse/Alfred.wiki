@@ -1,5 +1,5 @@
 # Background
-Team 694 uses the limelight as a way to assist the driver in getting to their target as fast as possible. In order to do this optimally, we must tune certain constants. To understand these constants, we must first understand how the structure of the program works.
+Team 694 uses the limelight as a way to assist the driver in getting to their target as fast as possible. In order to do this optimally, certain constants must be tuned. Consequently, in order to understand these constants, we must first understand how the structure of the program works.
 
 **This code uses [Limelight.java](https://github.com/Team694/Alfred/blob/master/src/main/java/frc/util/Limelight.java) to interface with the limelight.**
 
@@ -52,23 +52,23 @@ public class DrivetrainDriveCommand extends Command {
     }
 }
 ```
-_Notice: There is actually more code than this, but that code has to do with enabling and disabling the LEDs on the limelight or squaring the inputs of the controller. They were omitted for simplicity._
+_Notice: There is actually more code than this, but that code either plays a role in enabling and disabling the LEDs on the limelight or squaring the inputs of the controller. They were omitted for simplicity._
 
-This code breaks down each part of the drive train into its simple parts. The reason that we do this is so that we can override any part that we want when implementing the limelight. Our real code is [DrivetrainDriveCommand.java](https://github.com/Team694/Alfred/blob/master/src/main/java/frc/robot/commands/DrivetrainDriveCommand.java), which contains some extra unrelated features.
+This code breaks down the drivetrain into its simple parts. The reason for this is so that any part can be overriden when implementing the limelight. Our actual code is [DrivetrainDriveCommand.java](https://github.com/Team694/Alfred/blob/master/src/main/java/frc/robot/commands/DrivetrainDriveCommand.java), which contains some extra unrelated features.
 
 ## Current Constants and What They Do:
 1. ## QUICKTURN_THRESHOLD
-    * This determines the speed at which the drivetrain will switch into a quick turn. Curvature drive changes the path of the robot, like turning the wheels of a car, making it easier to drive. The downside to this is that you can not turn in place. Quickturn lets you turn in place. So if the speed of the robot is below this threshold, use quick turn. 
+    * This determines the speed at which the drivetrain will switch into quickturn. Curvature drive changes the path of the robot so that it turns similarly to the wheels of a car, which allows for easier driving. The downside to this is that the robot is not able to turn in place, which quickturn remedies. Therefore, if the speed of the robot is below this threshold, the robot will use quick turn. 
     * **Recommended Value:** 0.05 to 0.02
 
 2. ## QUICKTURN_SPEED
-    * This determines the speed at which the robot will turn when the robot switches into quick turn. Quick turn is more startling than curvature drive, and can often turn too fast, so you may want to slow this down.
+    * This determines the speed at which the robot will turn when the robot switches into quickturn. Quickturn is more startling than curvature drive because it can often turn too fast. You may want to slow this down.
     * **Recommended Value:** 0.5 to 0.2
 
 # Implementing AutomaticTurnCommand
-Your driver is not perfect, so you may want to assist him in his aim. With the limelight, this is easy. Using `Limelight.getTargetXAngle(),` we can determine the amount we need to turn to get to the target.
+No driver is ever perfect, and all will definitely appreciate assistance with aiming the game pieces. With the limelight, this is easy to implement. `Limelight.getTargetXAngle(),` can determine the amount needed to turn for alignment to the target.
 
-So here is the class that we would use to have the robot turn towards the target:
+Here is the class that would be used to have the robot turn towards the target:
 ```java
 public class AutomaticTurnCommand extends DrivetrainDriveCommand {
 
@@ -104,18 +104,18 @@ public class AutomaticTurnCommand extends DrivetrainDriveCommand {
     }
 }
 ```
-This extends the DrivetrainDriveCommand class, meaning it can drive the robot by itself. By using `super.setTurn()`, we can still use the controllers inputs add to the limelight's turn value.
+This extends the DrivetrainDriveCommand class, which allows it to drive the robot by itself. The inclusion of `super.setTurn()` still allows the usage of the controller inputs to add to the limelight's turn value.
 
-We can use `Limelight.hasValidTarget()` to determine if there is a target to aim at, or if the limelight is even working.
+`Limelight.hasValidTarget()` determines if there is a target to aim at, or if the limelight is working at all.
 
-First, we must get the constants we will use to turn the robot.
+First, the constants used for turning the robot must be obtained.
 ```java
 double turnDiv = SmartDashboard.getNumber("TURN_DIV", RobotMap.CV.TURN_DIV);
 double moveTurnMult = SmartDashboard.getNumber("MOVE_TURN_MUL", RobotMap.CV.MOVE_TURN_MUL);
 ```
-We use SmartDashboard to quickly change these values during testing, but you must update your constants in RobotMap or any constants file you have.
+SmartDashboard can be used to quickly change these values during testing, but it is good practice to update these constants in RobotMap or any similar constants file.
 
-## Current Constants and What They Do:
+## Current Constants and Their Purposes:
 1. ## TURN_DIV
     * When the limelight returns the angle that the target is in its camera, it returns a value from -27 to 27, but when sending turn values to the drive train, you must send a value from -1 to 1. In order to do this, you must divide this number in order to scale it. 
 
