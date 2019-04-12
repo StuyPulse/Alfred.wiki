@@ -106,7 +106,7 @@ public class AutomaticTurnCommand extends DrivetrainDriveCommand {
 ```
 This extends the DrivetrainDriveCommand class, which allows it to drive the robot by itself. The inclusion of `super.setTurn()` still allows the usage of the controller inputs to add to the limelight's turn value.
 
-`Limelight.hasValidTarget()` determines if there is a target to aim at, or if the limelight is working at all.
+`Limelight.hasValidTarget()` determines if there is a target to aim at, or if the Limelight is working at all.
 
 First, the constants used for turning the robot must be obtained.
 ```java
@@ -117,50 +117,49 @@ SmartDashboard can be used to quickly change these values during testing, but it
 
 ## Current Constants and Their Purposes:
 1. ## TURN_DIV
-    * When the limelight returns the angle that the target is in its camera, it returns a value from -27 to 27, but when sending turn values to the drive train, you must send a value from -1 to 1. In order to do this, you must divide this number in order to scale it. 
+    * When the limelight returns the angle that the target is in its camera, it returns a value between -27 and 27 degrees. However, the drivetrain only accepts turn values from -1 to 1. In order to convert the angle to an accepted value, it must be divided by this constant. 
 
     * **How To Tune:** 
-        * If your robot turns to the target to slowly, or does not reach it at all, decrease this value
+        * If the robot turns to the target too slowly, or does not reach it at all, decrease this value.
 
-        * If your robot overshoots or oscillates, increase this value
+        * If the robot overshoots or oscillates, increase this value.
 
-    * **Recommended Value:** 16 to 24 *(When used **after** MOVE_TURN_MUL and square rooting)*
+    * **Recommended Value:** 16 to 24 *(When used **after** MOVE_TURN_MUL and finding the square root)*
 
 2. ## MOVE_TURN_MUL
-    * This constant is a bit complicated. If the robot is moving faster, turning has less of an effect, meaning that you must increase the amount you are attempting to turn.
+    * If the robot is moving faster, turning has less of an effect. This constant increases the amount to turn.
 
     * **How To Tune:**
 
-        * Increase if robot crashes into the side of the target when moving. Decrease if you feel like it, or oscillates
+        * Increase this constant if the robot crashes into the side of the target when moving. Decrease either based on personal preference or if oscillation is present.
 
-    * **Recommended Value:** 3 to 8, we use 6.3
+    * **Recommended Value:** 3 to 8; Alfred uses 6.3
 
 3. ## Limelight.X_ANGLE_SHIFT
-    * In newer versions of our Limelight.java, there is a variable called `Limelight.X_ANGLE_SHIFT` which is used as an offset, make sure you update this before tuning. 
+    * In newer versions of Limelight.java, there is a variable called `Limelight.X_ANGLE_SHIFT` which works as an offset. Make sure this updated before tuning. 
 
-    * **How To Tune:** Drive up to the target using Autodrive, if it turns too far left increase, too far right, decrease
+    * **How To Tune:** Drive up to the target using Autodrive. If it turns too far left, increase this value; if it turns too far right, decrease this value.
 
-## How Automatic Turn Works
-Now that we have these constants, how do we implement them?
+## How Automatic Turn Works - Implementation of these Constants
 
-Next, lets start the code off by getting the x offset from the limelight:
+First, get the x offset from the Limelight:
 ```java
 double turnDelta = Limelight.getTargetXAngle();
 turnDelta = Math.signum(turnDelta) * Math.sqrt(Math.abs(turnDelta));
 ``` 
 
-We store this in turnDelta so that we may modify the AutomaticTurn value, without affecting the entire bots turn value. 
+The offset is stored in the variable `turnDelta` so that the AutomaticTurn value can be modified without changing the turn value of the entire robot.
 
-We first get the X Offset, then we take the square root, but because of weird things that SQRT does with negative numbers, we add back the negative values using `Math.signum(turnDelta)`. We found that by taking the square root of the X Offset, the motors would be less likely to stall at small values.
+Then, take the square root of `turnDelta`. If the offset happens to be negative, the square root will produce an imaginary number.  Remedy this by finding the square root of the absolute value of `turnDelta` and reverting the result to the original sign using `Math.signum(turnDelta)`. The square root of the X offset is used because the motors are less likely to stall at smaller values.
 
-After that, you must then multiply `turnDelta` if the robot is moving too fast. 
+After that, multiply `turnDelta` by MOVE_TURN_MUL if the robot is moving too fast. 
 ```java
 turnDelta *= Math.max(moveTurnMult * speed, 1);
 ```
 
-This takes the speed and multiplies it by MOVE_TURN_MUL. We use Math.max to make sure that if this value ever drops below 1, your robot is still able to turn.
+Math.max is used to ensure that if MOVE_TURN_MUL * speed is below 1, the robot is still able to turn.
 
-Lastly, you scale the turn delta, and then add it to the drivetrains turn value:
+Lastly, scale `turnDelta` and add it to the drivetrain's turn value:
 ```java
 turnDelta /= turnDiv;
 turn += turnDelta;
@@ -168,7 +167,8 @@ turn += turnDelta;
 
 # Implementing AutomaticDriveCommand
 
-AutomaticDrive is just driving up to the target and turning at the same time. While this seems more complex than AutomaticTurn, it is very simple:
+AutomaticDrive is a command that drives up to the target and turns at the same time. 
+
 ```java
 public class AutomaticDriveCommand extends AutomaticTurnCommand {
 
@@ -190,41 +190,25 @@ public class AutomaticDriveCommand extends AutomaticTurnCommand {
 }
 ```
 
-This code only has 2 constants, both of which are extremely simple to understand, unlike AutomaticTurnCommand. By extending off of AutomaticTurnCommand, we only need to change `setSpeed()` in order to drive up to the target. 
+This code contains 2 constants, `targetXValue` and `accel`. Because this command extends AutomaticTurnCommand, only `setSpeed()` needs to be changed in order to drive up to the target. 
 
-The way we do this is by moving at a constant speed `AUTOMATIC_DRIVE_SPEED`, but slowing down if we are at a steep angle from the target.
+The robot moves at the constant speed `AUTOMATIC_DRIVE_SPEED`, but slows down if it is at a steep angle to the target.
 
-We slow down the robot at steep angles with:
-```java
-double targetXValue = Math.abs(Limelight.getTargetXAngle());
-targetXValue /= SmartDashboard.getNumber("SPEED_WHILE_TURNING", RobotMap.SPEED_WHILE_TURNING);
-
-double accel = Limelight.MAX_X_ANGLE - targetXValue;
-accel /= Limelight.MAX_X_ANGLE;
-```
-
-We make a proportion, where the higher the X Offset, the more accel is slowed down. 
-
-We then send these values to the robot with:
-```java
-accel *= SmartDashboard.getNumber("AUTOMATIC_DRIVE_SPEED", RobotMap.AUTOMATIC_DRIVE_SPEED);
-speed += accel;
-```
-
-We multiply by AUTOMATIC_DRIVE_SPEED to slow down the driver to whatever is most accurate.
+A proportion `accel` is created that decreases as the X offset increases.
+`accel` is multiplied by AUTOMATIC_DRIVE_SPEED to slow down the drivetrain to whatever is most accurate.  It is then sent to the robot.
 
 ## Current Constants and What They Do:
 
 1. ## SPEED_WHILE_TURNING
-    * This value tells the robot how much to slow down when the robot is at a steep angle. Say you are at the steepest angle, if this is 1, the robot will not move. If this is 2, the robot will move at 1/2 speed. If this is 3, it will move at 2/3 speed and so on.
+    * This constant determines the speed that the robot will turn while it is at a steep angle. At the steepest angle, 1, the robot will not move. At the constant of 2, the robot will move at 1/2 speed. At 3, it will move at 2/3 speed, and so on.
     
-    * **How To Tune:** Approach the target at a weird angle. If the robot drives so that the target is out of view, or not turning enough, decrease this, but do not go lower than 1.
+    * **How To Tune:** Approach the target at a slanted angle. If the robot drives so that the target is out of view or the robot does not turn enough, decrease this. CAUTION: Do not set this value to lower than 1.
     
     * **Recommended Value:** 1 to 3
 
 2. ## AUTOMATIC_DRIVE_SPEED
     * This is the maximum speed at which the robot can move during AutomaticDrive.
 
-    * **How To Tune** Determine if the robot moves too fast or too slow during AutomaticDrive. It may be moving to fast if it can not reach the target.
+    * **How To Tune** Determine if the robot moves too fast or too slow during AutomaticDrive. It may be moving too fast if it can not reach the target.
 
     * **Recommended Value:** 0.25 to 0.4 (Depends on Drivetrain)
