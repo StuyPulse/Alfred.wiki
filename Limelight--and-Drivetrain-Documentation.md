@@ -63,7 +63,7 @@ This code breaks down the drivetrain into its simple parts. The reason for this 
 
 2. ## QUICKTURN_SPEED
     * This determines the speed at which the robot will turn when the robot switches into quickturn. Quickturn is more startling than curvature drive because it can often turn too fast. You may want to slow this down.
-    * **Recommended Value:** 0.5 to 0.2
+    * **Recommended Value:** 1 to 0.2
 
 # Implementing AutomaticTurnCommand
 No driver is ever perfect, and all will definitely appreciate assistance with aiming the game pieces. With the limelight, this is easy to implement. `Limelight.getTargetXAngle(),` can determine the amount needed to turn for alignment to the target.
