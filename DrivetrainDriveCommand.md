@@ -1,4 +1,3 @@
-# Structure of DrivetrainDriveCommand
 Here is some simplified code for the drivetrain:
 
 ```java
