@@ -1,5 +1,5 @@
-non
-functional
-very
-weird
-sidebar
+<details open>
+<summary>Limelight and Drivetrain Docs</summary>
+<br>
+
+<details>
