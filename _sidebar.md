@@ -1,5 +1,7 @@
-<details><summary>[[Limelight and Drivetrain]]</summary></details>
+<details><summary>[[Limelight and Drivetrain]]</summary>
 
-- [[DrivetrainDriveCommand]]
+   - [[DrivetrainDriveCommand]]
+   - [[AutomaticTurnCommand]]
+   - [[AutomaticDriveCommand]]
 
 </details>
