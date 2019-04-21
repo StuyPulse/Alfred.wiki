@@ -1,5 +1,3 @@
-# Implementing AutomaticDriveCommand
-
 AutomaticDrive is a command that drives up to the target and turns at the same time. 
 
 ```java
