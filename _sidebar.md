@@ -1,5 +1,4 @@
 <details>
-<summary>Limelight and Drivetrain</summary>
-<br>* [[Limelight and Drivetrain]]
-<br>* WIP
+<summary> Limelight and Drivetrain </summary>
+- [[Limelight and Drivetrain]]
 </details>
