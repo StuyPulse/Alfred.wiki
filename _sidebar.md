@@ -1,4 +1,4 @@
-<details open>
+<details>
 <summary>Limelight and Drivetrain</summary>
-..* [[Limelight and Drivetrain]]
+- [[Limelight and Drivetrain]]
 </details>
