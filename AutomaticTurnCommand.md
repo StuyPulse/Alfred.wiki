@@ -1,4 +1,3 @@
-# Implementing AutomaticTurnCommand
 No driver is ever perfect, and all will definitely appreciate assistance with aiming the game pieces. With the limelight, this is easy to implement. `Limelight.getTargetXAngle(),` can determine the amount needed to turn for alignment to the target.
 
 Here is the class that would be used to have the robot turn towards the target:
