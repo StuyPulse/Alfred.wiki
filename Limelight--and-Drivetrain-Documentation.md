@@ -133,7 +133,7 @@ SmartDashboard can be used to quickly change these values during testing, but it
 
         * Increase this constant if the robot crashes into the side of the target when moving. Decrease either based on personal preference or if oscillation is present.
 
-    * **Recommended Value:** 3 to 8; Alfred uses 6.3. Edwin is form 7-9.
+    * **Recommended Value:** 3 to 8; Alfred uses 6.3. Edwin is from 7-9.
 
 3. ## Limelight.X_ANGLE_SHIFT
     * In newer versions of Limelight.java, there is a variable called `Limelight.X_ANGLE_SHIFT` which works as an offset. Make sure this updated before tuning. 
