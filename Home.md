@@ -1,2 +1,3 @@
-Welcome to the turbo-guacamole wiki!
-chillax and eat some guacamole
+Welcome to the Alfred wiki!
+
+Large WIP wiki
