@@ -1,4 +1,2 @@
-<details>
-<summary> [[Limelight and Drivetrain]] </summary>
-<p>  - [[DrivetrainDriveCommand]]</p>
-</details>
+* [[Limelight and Drivetrain]]
+  * [[DrivetrainDriveCommand]]
