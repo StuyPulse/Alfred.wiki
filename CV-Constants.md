@@ -44,6 +44,17 @@
 
     * **Recommended Value:** 0.25 to 0.4 (Depends on Drivetrain)
 
-_`TURN_DIV`: 15-22 on both Edwin and Alfred
-`MOVE_TURN_MUL`: 6-9 on both Edwin and Alfred
-`TURN_DIV`: 15-22 on both Edwin and Alfred_
+## Recommended Values:
+    TURN_DIV: 15 to 22 on both Edwin and Alfred
+    
+    MOVE_TURN_MUL: 6 to 9 on both Edwin and Alfred
+    
+    SPEED_WHILE_TURNING: 1 to 3 on both Edwin and Alfred
+    
+    AUTOMATIC_DRIVE_SPEED: 0.1 to 0.3 on both Edwin and Alfred
+
+    X_SHIFT: -4 to +4 on all robots. If it's greater than that, just manually change the crosshairs.
+
+    QUICKTURN_THRESHOLD: 0.02 to 0.08 on both Edwin and Alfred
+
+    QUICKTURN_SPEED: 0.2 to 1 on all robots
