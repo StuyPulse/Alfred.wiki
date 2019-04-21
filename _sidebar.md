@@ -1,5 +1,5 @@
-<details><summary>[[Limelight and Drivetrain]]</summary>
-<br>
+<details>[[Limelight and Drivetrain]]</summary>
+
 - [[DrivetrainDriveCommand]]
 
 </details>
