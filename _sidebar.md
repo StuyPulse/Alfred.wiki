@@ -7,9 +7,10 @@
 <li><details>
 <summary>Commands</summary>
 
-- [[DrivetrainDriveCommand]]
-- [[AutomaticTurnCommand]]
-- [[AutomaticDriveCommand]]
+- [DrivetrainDrive](DrivetrainDriveCommand)
+- [AutomaticTurn](AutomaticTurnCommand)
+- [AutomaticDrive](AutomaticDriveCommand)
+
 </details>
 </li>
 </ul>
