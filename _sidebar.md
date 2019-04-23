@@ -1,16 +1,19 @@
 ## Alfred FRC 2019
-<details>
+<details open>
 <summary>[[Limelight and Drivetrain]]</summary> 
+<ul>
+<li>[[Constants Overview]]</li>
 
-- [[Constants Overview]]
-
-<details>
+<li><details>
 <summary>Commands</summary>
 
 - [[DrivetrainDriveCommand]]
 - [[AutomaticTurnCommand]]
 - [[AutomaticDriveCommand]]
 </details>
+</li>
+</ul>
+
 
 </details>
 
